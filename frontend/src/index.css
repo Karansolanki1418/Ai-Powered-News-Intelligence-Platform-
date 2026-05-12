@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Semantic Color Tokens (Light / Dark) ===== */
+:root {
+  --color-background: 250 248 255;       /* #faf8ff */
+  --color-on-background: 19 27 46;       /* #131b2e */
+  --color-surface: 250 248 255;          /* #faf8ff */
+  --color-on-surface: 19 27 46;          /* #131b2e */
+  --color-surface-container-low: 242 243 255;  /* #f2f3ff */
+  --color-surface-container: 234 237 255;      /* #eaedff */
+  --color-surface-container-high: 226 231 255; /* #e2e7ff */
+  --color-surface-container-highest: 218 226 253; /* #dae2fd */
+  --color-surface-variant: 218 226 253;  /* #dae2fd */
+  --color-on-surface-variant: 70 69 84;  /* #464554 */
+  --color-outline: 118 117 134;          /* #767586 */
+  --color-outline-variant: 199 196 215;  /* #c7c4d7 */
+  --color-inverse-surface: 40 48 68;     /* #283044 */
+  --color-inverse-on-surface: 238 240 255; /* #eef0ff */
+
+  /* Glass card */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #c7c4d7;
+
+  /* Recharts */
+  --recharts-tick: #464554;
+}
+
+.dark {
+  --color-background: 17 20 30;          /* #11141e */
+  --color-on-background: 226 231 255;    /* #e2e7ff */
+  --color-surface: 24 27 38;             /* #181b26 */
+  --color-on-surface: 226 231 255;       /* #e2e7ff */
+  --color-surface-container-low: 30 33 46;     /* #1e2130 */
+  --color-surface-container: 36 40 55;         /* #242837 */
+  --color-surface-container-high: 44 48 65;    /* #2c3041 */
+  --color-surface-container-highest: 52 56 74; /* #34384a */
+  --color-surface-variant: 44 48 65;     /* #2c3041 */
+  --color-on-surface-variant: 185 190 210;/* #b9bed2 */
+  --color-outline: 140 143 160;          /* #8c8fa0 */
+  --color-outline-variant: 60 63 80;     /* #3c3f50 */
+  --color-inverse-surface: 226 231 255;  /* #e2e7ff */
+  --color-inverse-on-surface: 40 48 68;  /* #283044 */
+
+  /* Glass card (dark) */
+  --glass-bg: rgba(30, 33, 46, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+
+  /* Scrollbar (dark) */
+  --scrollbar-thumb: #3c3f50;
+
+  /* Recharts (dark) */
+  --recharts-tick: #b9bed2;
+}
+
+/* ===== Base Styles ===== */
+body {
+  font-family: 'Geist', sans-serif;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-on-background));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Glass Cards ===== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== Icon Font ===== */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ===== Custom Scrollbar ===== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+/* ===== Recharts overrides ===== */
+.recharts-cartesian-axis-tick-value {
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  fill: var(--recharts-tick);
+}
+.recharts-tooltip-wrapper {
+  font-family: 'Geist', sans-serif;
+}
+
+/* ===== Theme transition utility ===== */
+* {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0s;
+}
+html.dark *, html.light * {
+  transition-duration: 0.2s;
+}
